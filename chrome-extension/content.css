@@ -1,0 +1,303 @@
+/* Lingo 翻译扩展 - 内容脚本样式 */
+
+/* 翻译标记 */
+.lingo-translated {
+  position: relative;
+}
+
+.lingo-translated::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  opacity: 0.3;
+  border-radius: 1px;
+}
+
+/* 双语对照模式 */
+.lingo-bilingual {
+  background: rgba(102, 126, 234, 0.05) !important;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.lingo-translation {
+  color: #667eea !important;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* 翻译弹窗 */
+.lingo-popup {
+  position: absolute;
+  z-index: 2147483647;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-width: 320px;
+  max-width: 400px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  animation: lingo-popup-in 0.2s ease-out;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+@keyframes lingo-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lingo-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px 12px 0 0;
+}
+
+.lingo-popup-title {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lingo-popup-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.lingo-popup-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lingo-popup-body {
+  padding: 16px;
+}
+
+.lingo-popup-source {
+  font-size: 14px;
+  color: #606266;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.lingo-popup-divider {
+  height: 1px;
+  background: #e4e8ec;
+  margin: 12px 0;
+}
+
+.lingo-popup-target {
+  font-size: 16px;
+  color: #303133;
+  line-height: 1.6;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.lingo-popup-pronunciation {
+  font-size: 13px;
+  color: #909399;
+  margin-top: 8px;
+  font-family: 'Times New Roman', serif;
+}
+
+.lingo-popup-footer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e4e8ec;
+}
+
+.lingo-btn {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #dcdfe6;
+  background: #fff;
+  color: #606266;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.lingo-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.lingo-btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: #fff;
+}
+
+.lingo-btn-primary:hover {
+  opacity: 0.9;
+  color: #fff;
+}
+
+/* 加载动画 */
+.lingo-loader {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  background: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #606266;
+  animation: lingo-loader-in 0.3s ease-out;
+}
+
+@keyframes lingo-loader-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.lingo-loader-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f0f2ff;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: lingo-spin 0.8s linear infinite;
+}
+
+@keyframes lingo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 通知提示 */
+.lingo-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  z-index: 2147483647;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease-out;
+}
+
+.lingo-notification.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.lingo-notification-success {
+  background: linear-gradient(135deg, #67c23a, #85ce61);
+}
+
+.lingo-notification-error {
+  background: linear-gradient(135deg, #f56c6c, #f78989);
+}
+
+.lingo-notification-info {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* 页面翻译时的过渡效果 */
+.lingo-translated {
+  transition: background-color 0.3s ease;
+}
+
+/* 排除的元素 */
+.lingo-exclude,
+.notranslate,
+[translate="no"] {
+  /* 这些元素不会被翻译 */
+}
+
+/* 暗黑模式适配 */
+@media (prefers-color-scheme: dark) {
+  .lingo-popup {
+    background: #1a1a2e;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .lingo-popup-source {
+    color: #a0a3bd;
+  }
+  
+  .lingo-popup-target {
+    color: #fff;
+  }
+  
+  .lingo-popup-divider {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .lingo-popup-footer {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .lingo-btn {
+    background: #252542;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #a0a3bd;
+  }
+  
+  .lingo-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+  }
+  
+  .lingo-loader {
+    background: #1a1a2e;
+    color: #a0a3bd;
+  }
+  
+  .lingo-loader-spinner {
+    border-color: #252542;
+    border-top-color: #667eea;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .lingo-popup,
+  .lingo-loader,
+  .lingo-notification {
+    display: none !important;
+  }
+}

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lingo翻译 - 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .logo {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 32px;
+    }
+    
+    .header h1 {
+      font-size: 28px;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+    
+    .header p {
+      color: #606266;
+    }
+    
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e4e8ec;
+    }
+    
+    /* Form Group */
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #303133;
+      margin-bottom: 8px;
+    }
+    
+    .form-desc {
+      font-size: 13px;
+      color: #909399;
+      margin-bottom: 12px;
+    }
+    
+    /* Select */
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #dcdfe6;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #303133;
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    select:focus {
+      border-color: #667eea;
+    }
+    
+    /* Toggle */
+    .toggle-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    
+    .toggle-wrapper:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .toggle-info h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: #303133;
+      margin-bottom: 4px;
+    }
+    
+    .toggle-info p {
+      font-size: 13px;
+      color: #909399;
+    }
+    
+    .toggle {
+      width: 50px;
+      height: 28px;
+      background: #dcdfe6;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+    
+    .toggle.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    .toggle.active::after {
+      transform: translateX(22px);
+    }
+    
+    /* Input */
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #dcdfe6;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    input[type="text"]:focus {
+      border-color: #667eea;
+    }
+    
+    /* Shortcut Input */
+    .shortcut-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .shortcut-key {
+      padding: 8px 16px;
+      background: #f5f7fa;
+      border: 1px solid #e4e8ec;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+      min-width: 100px;
+      text-align: center;
+      cursor: pointer;
+    }
+    
+    .shortcut-key:hover {
+      border-color: #667eea;
+    }
+    
+    /* Button */
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+    
+    .btn-default {
+      background: #f5f7fa;
+      color: #606266;
+      border: 1px solid #dcdfe6;
+    }
+    
+    .btn-default:hover {
+      border-color: #667eea;
+      color: #667eea;
+    }
+    
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+    
+    /* Domain List */
+    .domain-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      min-height: 40px;
+      padding: 12px;
+      background: #f5f7fa;
+      border-radius: 8px;
+    }
+    
+    .domain-tag {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #fff;
+      border: 1px solid #e4e8ec;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    
+    .domain-tag button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #909399;
+      font-size: 16px;
+      line-height: 1;
+    }
+    
+    .domain-tag button:hover {
+      color: #f56c6c;
+    }
+    
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 16px 24px;
+      background: #67c23a;
+      color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      transform: translateX(150%);
+      transition: transform 0.3s ease-out;
+      z-index: 1000;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #909399;
+      font-size: 13px;
+    }
+    
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">🌐</div>
+      <h1>Lingo翻译设置</h1>
+      <p>自定义您的翻译体验</p>
+    </div>
+    
+    <!-- General Settings -->
+    <div class="card">
+      <h2 class="card-title">通用设置</h2>
+      
+      <div class="form-group">
+        <label class="form-label">默认目标语言</label>
+        <p class="form-desc">翻译时默认使用的目标语言</p>
+        <select id="defaultTargetLang">
+          <option value="zh-CN">中文（简体）</option>
+          <option value="zh-TW">中文（繁体）</option>
+          <option value="en">英语</option>
+          <option value="ja">日语</option>
+          <option value="ko">韩语</option>
+          <option value="fr">法语</option>
+          <option value="de">德语</option>
+          <option value="es">西班牙语</option>
+          <option value="ru">俄语</option>
+        </select>
+      </div>
+      
+      <div class="toggle-wrapper">
+        <div class="toggle-info">
+          <h4>自动翻译</h4>
+          <p>打开外文网页时自动进行翻译</p>
+        </div>
+        <div class="toggle" id="autoTranslate"></div>
+      </div>
+      
+      <div class="toggle-wrapper">
+        <div class="toggle-info">
+          <h4>显示发音</h4>
+          <p>在翻译结果中显示音标和读音</p>
+        </div>
+        <div class="toggle active" id="showPronunciation"></div>
+      </div>
+      
+      <div class="toggle-wrapper">
+        <div class="toggle-info">
+          <h4>划词翻译</h4>
+          <p>选中文字后自动显示翻译按钮</p>
+        </div>
+        <div class="toggle active" id="enableSelection"></div>
+      </div>
+    </div>
+    
+    <!-- Translation Mode -->
+    <div class="card">
+      <h2 class="card-title">翻译模式</h2>
+      
+      <div class="form-group">
+        <label class="form-label">默认翻译模式</label>
+        <p class="form-desc">选择您偏好的网页翻译显示方式</p>
+        <select id="translationMode">
+          <option value="replace">直接替换 - 将原文替换为译文</option>
+          <option value="bilingual">双语对照 - 同时显示原文和译文</option>
+          <option value="popup">弹窗模式 - 仅在需要时显示翻译</option>
+        </select>
+      </div>
+    </div>
+    
+    <!-- Shortcuts -->
+    <div class="card">
+      <h2 class="card-title">快捷键</h2>
+      
+      <div class="form-group">
+        <label class="form-label">翻译/还原页面</label>
+        <div class="shortcut-input">
+          <span class="shortcut-key" id="shortcutTranslate">Alt + T</span>
+          <span style="color: #909399; font-size: 13px;">点击修改</span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">切换双语对照</label>
+        <div class="shortcut-input">
+          <span class="shortcut-key" id="shortcutBilingual">Alt + S</span>
+          <span style="color: #909399; font-size: 13px;">点击修改</span>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">翻译选中文本</label>
+        <div class="shortcut-input">
+          <span class="shortcut-key" id="shortcutSelection">Alt + C</span>
+          <span style="color: #909399; font-size: 13px;">点击修改</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Blacklist -->
+    <div class="card">
+      <h2 class="card-title">网站黑名单</h2>
+      <p class="form-desc">以下网站不会自动翻译</p>
+      
+      <div class="domain-list" id="blacklist">
+        <!-- 动态添加 -->
+      </div>
+      
+      <div style="display: flex; gap: 8px; margin-top: 12px;">
+        <input type="text" id="newDomain" placeholder="输入域名，如 google.com">
+        <button class="btn btn-default" id="addDomain">添加</button>
+      </div>
+    </div>
+    
+    <!-- Save Button -->
+    <div class="btn-group">
+      <button class="btn btn-default" id="resetBtn">恢复默认</button>
+      <button class="btn btn-primary" id="saveBtn">保存设置</button>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      <p>Lingo翻译 v1.0.0 | <a href="https://fanyi.lingo.app" target="_blank">访问官网</a></p>
+    </div>
+  </div>
+  
+  <!-- Notification -->
+  <div class="notification" id="notification">设置已保存</div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

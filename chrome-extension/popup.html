@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lingo翻译</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 360px;
+      min-height: 480px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+    }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      color: #fff;
+    }
+    
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .subtitle {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    /* Language Selector */
+    .lang-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    
+    .lang-selector select {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+    }
+    
+    .lang-selector select option {
+      color: #333;
+    }
+    
+    .swap-btn {
+      width: 28px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    
+    .swap-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    
+    .swap-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+    }
+    
+    /* Main Content */
+    .content {
+      padding: 16px;
+    }
+    
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .action-btn {
+      background: #fff;
+      border: 1px solid #e4e8ec;
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    
+    .action-btn:hover {
+      border-color: #667eea;
+      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+    }
+    
+    .action-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+    
+    .action-btn.active .action-icon {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .action-icon {
+      width: 40px;
+      height: 40px;
+      background: #f0f2ff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-size: 18px;
+      transition: background 0.2s;
+    }
+    
+    .action-btn.active .action-icon {
+      color: #fff;
+    }
+    
+    .action-text {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    
+    /* Settings */
+    .settings-section {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #909399;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    
+    .setting-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .setting-label {
+      font-size: 14px;
+      color: #303133;
+    }
+    
+    .setting-desc {
+      font-size: 12px;
+      color: #909399;
+      margin-top: 2px;
+    }
+    
+    /* Toggle Switch */
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: #dcdfe6;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .toggle.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    .toggle.active::after {
+      transform: translateX(20px);
+    }
+    
+    /* Footer */
+    .footer {
+      padding: 12px 16px;
+      border-top: 1px solid #e4e8ec;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+    }
+    
+    .footer-link {
+      font-size: 12px;
+      color: #667eea;
+      text-decoration: none;
+    }
+    
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+    
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #67c23a;
+    }
+    
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #67c23a;
+      border-radius: 50%;
+    }
+    
+    /* Translation Mode Select */
+    .mode-select {
+      display: flex;
+      background: #f5f7fa;
+      border-radius: 8px;
+      padding: 4px;
+    }
+    
+    .mode-option {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #606266;
+    }
+    
+    .mode-option:hover {
+      color: #667eea;
+    }
+    
+    .mode-option.active {
+      background: #fff;
+      color: #667eea;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">🌐</div>
+      <div>
+        <div class="title">Lingo翻译</div>
+        <div class="subtitle">让外文阅读无障碍</div>
+      </div>
+    </div>
+    <div class="lang-selector">
+      <select id="sourceLang">
+        <option value="auto">自动检测</option>
+        <option value="en">英语</option>
+        <option value="ja">日语</option>
+        <option value="ko">韩语</option>
+        <option value="fr">法语</option>
+        <option value="de">德语</option>
+      </select>
+      <button class="swap-btn" id="swapLang">
+        <svg viewBox="0 0 24 24"><path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+      </button>
+      <select id="targetLang">
+        <option value="zh-CN" selected>中文（简体）</option>
+        <option value="zh-TW">中文（繁体）</option>
+        <option value="en">英语</option>
+        <option value="ja">日语</option>
+        <option value="ko">韩语</option>
+      </select>
+    </div>
+  </div>
+  
+  <!-- Content -->
+  <div class="content">
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <button class="action-btn" id="translatePageBtn">
+        <div class="action-icon">📄</div>
+        <div class="action-text">翻译页面</div>
+      </button>
+      <button class="action-btn" id="bilingualBtn">
+        <div class="action-icon">🔤</div>
+        <div class="action-text">双语对照</div>
+      </button>
+    </div>
+    
+    <!-- Settings -->
+    <div class="settings-section">
+      <div class="section-title">翻译设置</div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">自动翻译</div>
+          <div class="setting-desc">打开外文网页时自动翻译</div>
+        </div>
+        <div class="toggle" id="autoTranslateToggle"></div>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">显示发音</div>
+          <div class="setting-desc">在翻译结果中显示音标</div>
+        </div>
+        <div class="toggle active" id="pronunciationToggle"></div>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">翻译模式</div>
+        </div>
+      </div>
+      <div class="mode-select" style="margin-top: 8px;">
+        <div class="mode-option active" data-mode="replace">替换</div>
+        <div class="mode-option" data-mode="bilingual">对照</div>
+        <div class="mode-option" data-mode="popup">弹窗</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="footer">
+    <a href="#" class="footer-link" id="optionsLink">更多设置</a>
+    <div class="status">
+      <span class="status-dot"></span>
+      <span>服务正常</span>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
